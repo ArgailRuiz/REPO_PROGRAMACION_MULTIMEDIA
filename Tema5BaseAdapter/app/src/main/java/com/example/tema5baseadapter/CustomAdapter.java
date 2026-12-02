@@ -2,9 +2,14 @@ package com.example.tema5baseadapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
+import android.widget.RadioButton;
 import android.widget.TextView;
+
+import java.util.List;
 
 public class CustomAdapter extends BaseAdapter {
     private Context context;
@@ -32,7 +37,7 @@ public class CustomAdapter extends BaseAdapter {
     }
     @Override
     public View getView(int position, View convertView, ViewGroup parent){
-        if (convertVuew==null){
+        if (convertView==null){
             convertView= LayoutInflater.from(context).inflate(R.layout.list_item, parent, );
         }
         ImageView imageView=convertView.findViewById(R.id.itemImage);

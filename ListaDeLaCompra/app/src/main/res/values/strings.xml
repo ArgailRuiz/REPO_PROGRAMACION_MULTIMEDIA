@@ -1,0 +1,25 @@
+
+<resources>
+    <string name="app_name">Shopping List</string>
+    <string name="titulo">Shopping List</string>
+    <string name="seleccionar_articulo">Select an item:</string>
+    <string name="cantidad">Quantity</string>
+    <string name="anadir_articulo">Add item</string>
+    <string name="eliminar">Delete</string>
+    <string name="opciones_articulo">Item options</string>
+    <string name="anadir">Add</string>
+    <string name="cantidad_invalida">Enter a valid quantity</string>
+    <string name="cantidad_vacia">Enter a quantity</string>
+    <string name="cantidad_mayor_cero">Quantity must be greater than zero</string>
+    <string name="articulo_anadido">Item added</string>
+    <string name="articulo_eliminado">Item deleted</string>
+    <string name="cantidad_mostrada">Quantity: %1$d</string>
+
+    <string-array name="articulos">
+        <item>Milk</item>
+        <item>Bread</item>
+        <item>Eggs</item>
+        <item>Apples</item>
+        <item>Rice</item>
+    </string-array>
+</resources>

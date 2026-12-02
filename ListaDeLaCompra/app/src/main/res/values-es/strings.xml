@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Lista de la Compra</string>
+    <string name="titulo">Lista de la Compra</string>
+    <string name="seleccionar_articulo">Seleccione un objeto:</string>
+    <string name="cantidad">Cantidad</string>
+    <string name="anadir_articulo">Añadir Objeto</string>
+    <string name="eliminar">Borrar</string>
+    <string name="opciones_articulo">Opciones de objeto</string>
+    <string name="anadir">Añadir</string>
+    <string name="cantidad_invalida">Introduzca una cantidad válida</string>
+    <string name="cantidad_vacia">Introduzca una cantidad</string>
+    <string name="cantidad_mayor_cero">La cantidad debe ser mayor de cero</string>
+    <string name="articulo_anadido">Objeto añadido</string>
+    <string name="articulo_eliminado">Objeto borrado</string>
+    <string name="cantidad_mostrada">Cantidad: %1$d</string>
+
+    <string-array name="articulos">
+        <item>Leche</item>
+        <item>Pan</item>
+        <item>Huevos</item>
+        <item>Manzanas</item>
+        <item>Arroz</item>
+    </string-array>
+</resources>

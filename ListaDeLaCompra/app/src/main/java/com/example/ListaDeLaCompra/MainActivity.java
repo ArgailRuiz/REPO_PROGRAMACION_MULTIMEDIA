@@ -1,0 +1,252 @@
+package com.example.ListaDeLaCompra;
+
+
+import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.BaseAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.ListView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+
+    private Spinner spinnerArticulos;
+    private EditText edtCantidad;
+    private Button btnAgregar;
+    private ListView listViewCompra;
+
+    private ArrayList<Item> lista;
+    private ShoppingListAdapter adapter;
+
+    private String[] nombresArticulos = {
+            "Leche",
+            "Pan",
+            "Huevos",
+            "Manzanas",
+            "Arroz"
+    };
+
+    private int[] imagenesArticulos = {
+            R.drawable.leche,
+            R.drawable.pan,
+            R.drawable.huevos,
+            R.drawable.manzanas,
+            R.drawable.arroz
+    };
+
+    private static final int OPCION_ANADIR = 1;
+    private static final int OPCION_ELIMINAR = 2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        spinnerArticulos = findViewById(R.id.spinnerArticulos);
+        edtCantidad = findViewById(R.id.edtCantidad);
+        btnAgregar = findViewById(R.id.btnAgregar);
+        listViewCompra = findViewById(R.id.listViewCompra);
+
+        // Crear la lista de la compra
+        lista = new ArrayList<>();
+
+        // Crear el adaptador del ListView
+        adapter = new ShoppingListAdapter(this, lista);
+
+        listViewCompra.setAdapter(adapter);
+
+        // Configurar el Spinner
+        configurarSpinner();
+
+        // Registrar el menú contextual
+        registerForContextMenu(listViewCompra);
+
+        // Botón para añadir artículos
+        btnAgregar.setOnClickListener(v -> anadirArticulo());
+    }
+
+    // Configurar Spinner con imágenes y nombres
+    private void configurarSpinner() {
+
+        BaseAdapter spinnerAdapter = new BaseAdapter() {
+
+            @Override
+            public int getCount() {
+                return nombresArticulos.length;
+            }
+
+            @Override
+            public Object getItem(int position) {
+                return nombresArticulos[position];
+            }
+
+            @Override
+            public long getItemId(int position) {
+                return position;
+            }
+
+            @Override
+            public View getView(int position, View convertView,
+                                android.view.ViewGroup parent) {
+
+                return crearVistaSpinner(position, convertView, parent);
+            }
+
+            @Override
+            public View getDropDownView(int position, View convertView,
+                                        android.view.ViewGroup parent) {
+
+                return crearVistaSpinner(position, convertView, parent);
+            }
+
+            private View crearVistaSpinner(int position, View convertView,
+                                           android.view.ViewGroup parent) {
+
+                View vista = getLayoutInflater().inflate(
+                        R.layout.spinner_item, parent, false);
+
+                ImageView imagen =
+                        vista.findViewById(R.id.imagenSpinner);
+
+                TextView texto =
+                        vista.findViewById(R.id.txtSpinner);
+
+                imagen.setImageResource(imagenesArticulos[position]);
+                texto.setText(nombresArticulos[position]);
+
+                return vista;
+            }
+        };
+
+        spinnerArticulos.setAdapter(spinnerAdapter);
+    }
+
+    // Añadir artículo a la lista
+    private void anadirArticulo() {
+
+        String cantidadTexto =
+                edtCantidad.getText().toString().trim();
+
+        if (cantidadTexto.isEmpty()) {
+            Toast.makeText(this,
+                    "Introduce una cantidad",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int cantidad;
+
+        try {
+            cantidad = Integer.parseInt(cantidadTexto);
+        } catch (NumberFormatException e) {
+            Toast.makeText(this,
+                    "Introduce una cantidad válida",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (cantidad <= 0) {
+            Toast.makeText(this,
+                    "La cantidad debe ser mayor que cero",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int posicion = spinnerArticulos.getSelectedItemPosition();
+
+        String nombre = nombresArticulos[posicion];
+
+        int imagen = imagenesArticulos[posicion];
+
+        Item item = new Item(nombre, cantidad, imagen);
+
+        lista.add(item);
+
+        adapter.notifyDataSetChanged();
+
+        edtCantidad.setText("");
+
+        Toast.makeText(this,
+                "Artículo añadido",
+                Toast.LENGTH_SHORT).show();
+    }
+
+    // Crear el menú contextual
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v,
+                                    ContextMenu.ContextMenuInfo menuInfo) {
+
+        super.onCreateContextMenu(menu, v, menuInfo);
+
+        menu.setHeaderTitle("Opciones del artículo");
+
+        menu.add(0, OPCION_ANADIR, 0, "Añadir");
+
+        menu.add(0, OPCION_ELIMINAR, 1, "Eliminar");
+    }
+
+    // Gestionar las opciones del menú contextual
+    @Override
+    public boolean onContextItemSelected(MenuItem itemMenu) {
+
+        AdapterView.AdapterContextMenuInfo info =
+                (AdapterView.AdapterContextMenuInfo) itemMenu.getMenuInfo();
+
+        if (info == null) {
+            return super.onContextItemSelected(itemMenu);
+        }
+
+        int posicion = info.position;
+
+        if (posicion < 0 || posicion >= lista.size()) {
+            return super.onContextItemSelected(itemMenu);
+        }
+
+        Item itemSeleccionado = lista.get(posicion);
+
+        if (itemMenu.getItemId() == OPCION_ANADIR) {
+
+            Item nuevoItem = new Item(
+                    itemSeleccionado.getNombre(),
+                    itemSeleccionado.getCantidad(),
+                    itemSeleccionado.getImagenRes()
+            );
+
+            lista.add(nuevoItem);
+
+            adapter.notifyDataSetChanged();
+
+            Toast.makeText(this,
+                    "Artículo añadido",
+                    Toast.LENGTH_SHORT).show();
+
+            return true;
+        }
+
+        if (itemMenu.getItemId() == OPCION_ELIMINAR) {
+
+            lista.remove(posicion);
+
+            adapter.notifyDataSetChanged();
+
+            Toast.makeText(this,
+                    "Artículo eliminado",
+                    Toast.LENGTH_SHORT).show();
+
+            return true;
+        }
+
+        return super.onContextItemSelected(itemMenu);
+    }
+}

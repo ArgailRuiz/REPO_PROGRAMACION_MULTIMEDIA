@@ -65,7 +65,9 @@ public class ShoppingListAdapter extends BaseAdapter {
 
         txtNombre.setText(item.getNombre());
 
-        txtCantidad.setText("Cantidad: " + item.getCantidad());
+        txtCantidad.setText(
+                context.getString(R.string.cantidad_mostrada, item.getCantidad())
+        );
 
         btnEliminar.setOnClickListener(v -> {
             lista.remove(item);

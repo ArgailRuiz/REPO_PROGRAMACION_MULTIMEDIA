@@ -1,5 +1,5 @@
-package com.example.ListaDeLaCompra;
 
+package com.example.ListaDeLaCompra;
 
 import android.os.Bundle;
 import android.view.ContextMenu;
@@ -29,13 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<Item> lista;
     private ShoppingListAdapter adapter;
 
-    private String[] nombresArticulos = {
-            "Leche",
-            "Pan",
-            "Huevos",
-            "Manzanas",
-            "Arroz"
-    };
+    private String[] nombresArticulos;
 
     private int[] imagenesArticulos = {
             R.drawable.leche,
@@ -57,6 +51,9 @@ public class MainActivity extends AppCompatActivity {
         edtCantidad = findViewById(R.id.edtCantidad);
         btnAgregar = findViewById(R.id.btnAgregar);
         listViewCompra = findViewById(R.id.listViewCompra);
+
+        // Obtener los nombres de los artículos según el idioma
+        nombresArticulos = getResources().getStringArray(R.array.articulos);
 
         // Crear la lista de la compra
         lista = new ArrayList<>();
@@ -140,7 +137,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (cantidadTexto.isEmpty()) {
             Toast.makeText(this,
-                    "Introduce una cantidad",
+                    getString(R.string.cantidad_vacia),
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -151,14 +148,14 @@ public class MainActivity extends AppCompatActivity {
             cantidad = Integer.parseInt(cantidadTexto);
         } catch (NumberFormatException e) {
             Toast.makeText(this,
-                    "Introduce una cantidad válida",
+                    getString(R.string.cantidad_invalida),
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (cantidad <= 0) {
             Toast.makeText(this,
-                    "La cantidad debe ser mayor que cero",
+                    getString(R.string.cantidad_mayor_cero),
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -178,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
         edtCantidad.setText("");
 
         Toast.makeText(this,
-                "Artículo añadido",
+                getString(R.string.articulo_anadido),
                 Toast.LENGTH_SHORT).show();
     }
 
@@ -189,11 +186,11 @@ public class MainActivity extends AppCompatActivity {
 
         super.onCreateContextMenu(menu, v, menuInfo);
 
-        menu.setHeaderTitle("Opciones del artículo");
+        menu.setHeaderTitle(R.string.opciones_articulo);
 
-        menu.add(0, OPCION_ANADIR, 0, "Añadir");
+        menu.add(0, OPCION_ANADIR, 0, R.string.anadir);
 
-        menu.add(0, OPCION_ELIMINAR, 1, "Eliminar");
+        menu.add(0, OPCION_ELIMINAR, 1, R.string.eliminar);
     }
 
     // Gestionar las opciones del menú contextual
@@ -228,7 +225,7 @@ public class MainActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
 
             Toast.makeText(this,
-                    "Artículo añadido",
+                    getString(R.string.articulo_anadido),
                     Toast.LENGTH_SHORT).show();
 
             return true;
@@ -241,7 +238,7 @@ public class MainActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
 
             Toast.makeText(this,
-                    "Artículo eliminado",
+                    getString(R.string.articulo_eliminado),
                     Toast.LENGTH_SHORT).show();
 
             return true;

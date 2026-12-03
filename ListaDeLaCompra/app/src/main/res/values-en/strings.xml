@@ -12,6 +12,8 @@
     <string name="cantidad_mayor_cero">Quantity must be greater than zero</string>
     <string name="articulo_anadido">Item added</string>
     <string name="articulo_eliminado">Item deleted</string>
+    <string name="imagen_articulo">Item image</string>
+    <string name="imagen_producto">Product image</string>
     <string name="cantidad_mostrada">Quantity: %1$d</string>
 
     <string-array name="articulos">

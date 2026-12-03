@@ -15,6 +15,8 @@
     <string name="imagen_articulo">Imagen Articulo</string>
     <string name="imagen_producto">Imagen del producto</string>
     <string name="cantidad_mostrada">Cantidad: %1$d</string>
+    <string name="nombre_articulo">Nombre del producto</string>
+    <string name="nombre_articulo_vacio">Introduce el nombre del producto</string>
 
     <string-array name="articulos">
         <item>Leche</item>

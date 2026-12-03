@@ -1,49 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
+    <EditText
+        android:id="@+id/edtNombreArticulo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/titulo"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:padding="10dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/seleccionar_articulo"
-        android:textSize="16sp"/>
-
-    <Spinner
-        android:id="@+id/spinnerArticulos"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:spinnerMode="dropdown"/>
+        android:hint="@string/nombre_articulo"
+        android:inputType="textCapSentences" />
 
     <EditText
         android:id="@+id/edtCantidad"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/cantidad"
-        android:inputType="number"/>
+        android:inputType="number" />
 
     <Button
         android:id="@+id/btnAgregar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/anadir_articulo"/>
+        android:text="@string/anadir_articulo" />
 
     <ListView
         android:id="@+id/listViewCompra"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1" />
 
 </LinearLayout>
+

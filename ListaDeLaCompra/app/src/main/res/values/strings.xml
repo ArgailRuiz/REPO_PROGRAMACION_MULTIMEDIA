@@ -19,11 +19,9 @@
     <string name="nombre_articulo">Product name</string>
     <string name="nombre_articulo_vacio">Enter the product name</string>
 
-    <string-array name="articulos">
-        <item>Milk</item>
-        <item>Bread</item>
-        <item>Eggs</item>
-        <item>Apples</item>
-        <item>Rice</item>
+    <string-array name="opciones_imagenes">
+        <item>Basket</item>
+        <item>Food</item>
+        <item>Drink</item>
     </string-array>
 </resources>

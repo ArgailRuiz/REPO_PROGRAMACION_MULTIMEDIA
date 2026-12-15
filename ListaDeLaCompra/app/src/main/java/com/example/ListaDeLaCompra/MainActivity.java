@@ -6,9 +6,13 @@ import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,12 +23,20 @@ public class MainActivity extends AppCompatActivity {
 
     private EditText edtNombreArticulo;
     private EditText edtCantidad;
+    private Spinner spinnerImagenes;
     private Button btnAgregar;
     private ListView listViewCompra;
 
     private ArrayList<Item> lista;
     private ShoppingListAdapter adapter;
 
+    private String[] nombresImagenes;
+
+    int[] imagenes = {
+            R.drawable.cesta,
+            R.drawable.bebida,
+            R.drawable.comida
+    };
     private static final int OPCION_ANADIR = 1;
     private static final int OPCION_ELIMINAR = 2;
 
@@ -35,8 +47,13 @@ public class MainActivity extends AppCompatActivity {
 
         edtNombreArticulo = findViewById(R.id.edtNombreArticulo);
         edtCantidad = findViewById(R.id.edtCantidad);
+        spinnerImagenes = findViewById(R.id.spinnerImagenes);
         btnAgregar = findViewById(R.id.btnAgregar);
         listViewCompra = findViewById(R.id.listViewCompra);
+
+        // Obtener los nombres de las imágenes según el idioma
+        nombresImagenes = getResources().getStringArray(
+                R.array.opciones_imagenes);
 
         // Crear la lista de la compra
         lista = new ArrayList<>();
@@ -46,11 +63,70 @@ public class MainActivity extends AppCompatActivity {
 
         listViewCompra.setAdapter(adapter);
 
+        // Configurar el Spinner
+        configurarSpinner();
+
         // Registrar el menú contextual
         registerForContextMenu(listViewCompra);
 
         // Botón para añadir artículos
         btnAgregar.setOnClickListener(v -> anadirArticulo());
+    }
+
+    // Configurar Spinner con imágenes
+    private void configurarSpinner() {
+
+        BaseAdapter spinnerAdapter = new BaseAdapter() {
+
+            @Override
+            public int getCount() {
+                return nombresImagenes.length;
+            }
+
+            @Override
+            public Object getItem(int position) {
+                return nombresImagenes[position];
+            }
+
+            @Override
+            public long getItemId(int position) {
+                return position;
+            }
+
+            @Override
+            public View getView(int position, View convertView,
+                                android.view.ViewGroup parent) {
+
+                return crearVistaSpinner(position, parent);
+            }
+
+            @Override
+            public View getDropDownView(int position, View convertView,
+                                        android.view.ViewGroup parent) {
+
+                return crearVistaSpinner(position, parent);
+            }
+
+            private View crearVistaSpinner(int position,
+                                           android.view.ViewGroup parent) {
+
+                View vista = getLayoutInflater().inflate(
+                        R.layout.spinner_item, parent, false);
+
+                ImageView imagen =
+                        vista.findViewById(R.id.imagenSpinner);
+
+                TextView texto =
+                        vista.findViewById(R.id.txtSpinner);
+
+                imagen.setImageResource(imagenes[position]);
+                texto.setText(nombresImagenes[position]);
+
+                return vista;
+            }
+        };
+
+        spinnerImagenes.setAdapter(spinnerAdapter);
     }
 
     // Añadir artículo a la lista
@@ -61,7 +137,6 @@ public class MainActivity extends AppCompatActivity {
         String cantidadTexto =
                 edtCantidad.getText().toString().trim();
 
-        // Comprobar que se ha escrito un nombre
         if (nombre.isEmpty()) {
             Toast.makeText(this,
                     getString(R.string.nombre_articulo_vacio),
@@ -69,7 +144,6 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // Comprobar que se ha escrito una cantidad
         if (cantidadTexto.isEmpty()) {
             Toast.makeText(this,
                     getString(R.string.cantidad_vacia),
@@ -95,9 +169,11 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // Asignar una imagen genérica al artículo
-        int imagen = R.drawable.cesta;
+        // Obtener la imagen seleccionada en el Spinner
+        int posicion = spinnerImagenes.getSelectedItemPosition();
+        int imagen = imagenes[posicion];
 
+        // Crear el artículo con nombre, cantidad e imagen
         Item item = new Item(nombre, cantidad, imagen);
 
         lista.add(item);

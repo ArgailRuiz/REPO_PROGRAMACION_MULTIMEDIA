@@ -12,6 +12,12 @@
         android:hint="@string/nombre_articulo"
         android:inputType="textCapSentences" />
 
+    <Spinner
+        android:id="@+id/spinnerImagenes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:prompt="@string/seleccionar_imagen" />
+
     <EditText
         android:id="@+id/edtCantidad"
         android:layout_width="match_parent"
@@ -32,4 +38,3 @@
         android:layout_weight="1" />
 
 </LinearLayout>
-

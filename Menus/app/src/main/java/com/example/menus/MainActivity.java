@@ -8,8 +8,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.view.*;
+import android.view.ContextMenu;
 import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -23,7 +27,16 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         MaterialToolbar toolbar= findViewById(R.id.topAppBar);
         setSupportActionBar(toolbar);
+        TextView etiqueta= findViewById(R.id.hello_world);
+        registerForContextMenu(etiqueta);
     }
+
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo){
+        super.onCreateContextMenu(menu, v, menuInfo);
+        MenuInflater inflater=getMenuInflater();
+        inflater.inflate(R.menu.options_menu, menu);
+    }
+
     public boolean onCreateOptionsMenu(Menu menu){
         getMenuInflater().inflate(R.menu.options_menu, menu);
         return true;
@@ -45,5 +58,22 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    public boolean onContextItemSelected(MenuItem item){
+        int id= item.getItemId();
+
+        if (id==R.id.action_settings){
+            Toast.makeText(this, "Abrir Configuracion", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id==R.id.action_help){
+            Toast.makeText(this, "Le damos al boton salir", Toast.LENGTH_SHORT).show();
+            return true;
+        }else if (id==R.id.exit){
+            Toast.makeText(this, "Le damos al boton salir", Toast.LENGTH_SHORT).show();
+            return true;
+        }else{
+            return super.onOptionsItemSelected(item);
+        }
     }
 }
